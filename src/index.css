@@ -1,0 +1,3 @@
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+button:focus-visible, textarea:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #f2a280; outline-offset: 3px; }

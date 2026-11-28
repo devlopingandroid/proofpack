@@ -1,0 +1,33 @@
+# Submission gate — NOT submission-ready yet
+
+Target completion: November 30, 2026, 8:00 PM IST. Official deadline: November 30, 2026, 2:00 PM PST (December 1, 3:30 AM IST).
+
+## URL register
+
+| Item | URL / state |
+|---|---|
+| Public repository | https://github.com/devlopingandroid/proofpack — repository created; source upload pending |
+| Complete license URL | Pending source publication |
+| Hosted application | Pending Firebase Hosting deployment |
+| Public YouTube video | Pending actual recording/upload |
+| Devpost draft | https://devpost.com/submit-to/31808-buildhybridai-2026/manage/submissions/1324587/project-overview |
+| Firebase console | https://console.firebase.google.com/project/proofpack-36639/overview — project created on Spark |
+
+## Required before final submission
+
+- [x] Product name and pitch under 200 characters drafted.
+- [x] Devpost story, technology explanation, Built with tags, testing instructions and demo script drafted.
+- [x] Complete Apache-2.0 license included locally (replaced earlier abridged text).
+- [x] Local implementation and deterministic tests.
+- [ ] Firebase AI Logic enabled; App Check configured and validated.
+- [ ] Actual cloud extraction and evidence review demonstrated.
+- [ ] Actual on-device inference tested, or precise hardware limitation recorded and disclosed.
+- [ ] Public repository contains all source, environment example, setup instructions and detectable complete license.
+- [ ] Hosted URL verified; judges can use it without billing/account setup.
+- [ ] Thumbnail and useful actual UI screenshots captured.
+- [ ] Actual English demo recorded, under 3 minutes, public on YouTube.
+- [ ] Participant confirms team/individual, country, organization, start date, new/existing status and eligibility.
+- [ ] Devpost fields and all links verified; participant accepts rules/terms and submits.
+- [ ] Keep working demo freely accessible until judging ends December 16, 2026.
+
+Do not replace pending URLs with guesses or describe untested integrations as successful.
