@@ -1,0 +1,41 @@
+# ProofPack verification record
+
+Recorded November 29, 2026 (IST). This file distinguishes deterministic tests, service smoke checks, and browser checks.
+
+## Codebase review extension
+
+- Added local folder/multiple-source import, explicit exclusions and limits, ten-rule checklist with visible formula and parameter gaps, bounded source chunks, exact file/line citation validation, human issue decisions, actual AI coverage, report preview and exports. Imported code is never executed.
+- New unit tests cover import filtering before reads, potential credential exclusion, path/size bounds, score formula, partial/unsupported scopes, contiguous bounded chunking, invalid citations and IDs, report limits and code-review persistence.
+- Real Node Firebase AI Logic cloud source review passed using the exact production schema/prompt and application citation validator, with `gemini-3.5-flash-lite`. SDK source: IN_CLOUD. On fictional `src/notes.js`, a finding cited the actual `innerHTML` assignment, explained the risk and suggested `textContent`/sanitization plus a next test. The temporary App Check debug registration was revoked successfully. This was a service smoke test, not a production browser-attestation check for this new path.
+- Previous claim-review device/cloud results do not establish that the new code-review schema works on device. New code-review browser import, attestation, responsive layout and on-device path remain to verify.
+
+## Simplified interface deployment — November 29
+
+- Firebase Hosting release succeeded for `proofpack-36639` at https://proofpack-36639.web.app.
+- HTTPS homepage returned 200 and matched the local production index byte for byte.
+- Published JavaScript `index-g6RG0QlO.js` and CSS `index-aQOcZYi3.css` returned 200 and matched the local build byte for byte.
+- Confirmed the published bundle contains the new demo entry, single-claim review action and Markdown report preview. The interface uses system fonts and three steps: Project, Claims & evidence, Report.
+- The unchanged production build previously passed 21 tests, lint and build. This deployment verification checks published files; it does not replace the remaining browser workflow checks.
+
+## Passed
+
+- `npm test`: 19 passing tests. Covers stable IDs, extraction/response validation, evidence references, stale decision invalidation, claim removal, file bounds, payload limits, report contents, human decision requirements, IndexedDB persistence with fake-indexeddb, SDK source normalization, request timeouts, and sequential batch/error isolation.
+- `npm run lint`: clean, no warnings.
+- `npm run build`: Vite production build succeeds.
+- `npm audit --omit=dev`: zero reported vulnerabilities. A transitive gRPC version override resolves the prior findings; this does not imply a full security audit.
+- Earlier Chrome localhost checks: empty workspace, sample creation, review-name edits, evidence-note edits, refresh persistence, explicit device-only messaging, and JSON export through the native Save As dialog. The actual exported JSON is at `outputs/proofpack-browser-report.json` outside this repository and contains no fabricated AI results.
+- Public repository source pushed successfully; remote main initially verified at b31f544. Complete Apache-2.0 text included.
+- Firebase project `proofpack-36639` created on Spark; no billing attached. Web app registered. AI Logic APIs enabled after participant accepted Gemini API terms. App Check enforcement observed as Basic - Enforced.
+- Production reCAPTCHA Enterprise score key restricted to `proofpack-36639.web.app` and `proofpack-36639.firebaseapp.com`; linked to App Check via the official REST API. No localhost production domain exception added.
+- Actual Node SDK cloud extraction with model `gemini-3.5-flash-lite` succeeded. A second check used the exact production prompts/schemas/validators and performed extraction plus evidence review. It returned `in_cloud`; application now maps installed `InferenceSource` enum values to display labels and preserves the raw value.
+- Actual Node SDK evidence review returned C-01, verdict contradicted, reference E-01, narrower offline wording, limitations and a next test. Each temporary debug registration was revoked immediately after the smoke check. These are service checks using debug attestation, not browser production-attestation tests.
+- Firebase Hosting production deployment succeeded, and HTTPS GET returned 200 with ProofPack title. Hosted URL: https://proofpack-36639.web.app
+- Hosted Chrome extraction succeeded through production App Check (no debug token). That tab had the older source-label mapping; current build fixes the SDK enum mismatch.
+
+## Pending / limits
+
+- Hosted cloud review completed on all three sample claims through production App Check. The broad offline claim was contradicted with E-01, narrower wording and a next test. The interface displayed Actually processed in cloud. A human acceptance with note survived refresh. Current export checks continue.
+- Actual device-only extraction succeeded in hosted Chrome, reporting Actually processed on device. It produced twelve proposals, including redundant extrapolations. The revised extraction contract now requires a source excerpt, rejects excerpts absent from the source, and asks for only explicit claims. Proposals can be selected individually. A local evidence review and the revised extraction are being checked.
+- Full .md/.txt picker, screenshot decode/upload and mobile keyboard/browser end-to-end checks remain to complete. Unit coverage of file bounds is not the same as browser attachment verification.
+- Final UI screenshots and the video recording/public YouTube URL remain pending. The thumbnail PNG has been rendered and visually inspected; it is branding art, not a screenshot of a successful AI review.
+- No user research, performance benchmark, certification or full repository audit was performed.

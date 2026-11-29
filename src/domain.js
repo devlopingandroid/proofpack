@@ -41,11 +41,17 @@ function requireText(value, name, max = 2400, empty = false) {
   if (typeof value !== 'string' || (!empty && !value.trim()) || value.length > max) throw new Error(`Invalid AI response: ${name}. Retry the operation.`)
   return value.trim()
 }
-export function validateExtraction(data) {
+export function validateExtraction(data, source) {
   if (!data || !Array.isArray(data.claims) || data.claims.length > LIMITS.claims) throw new Error('Invalid AI response: claims array.')
   const texts = data.claims.map(c => requireText(c.text, 'claim text', LIMITS.claim))
   if (new Set(texts).size !== texts.length) throw new Error('Invalid AI response: duplicate claims.')
-  return texts.map(text => ({ id: uid('C'), text, selected: true }))
+  const normalize = text => text.replace(/\s+/g, ' ').trim()
+  const quotes = source === undefined ? null : data.claims.map(c => {
+    const quote = requireText(c.sourceQuote, 'source quote', LIMITS.source)
+    if (!normalize(source).includes(normalize(quote))) throw new Error('Invalid AI response: source quote was not found in your text. No claims were added. Retry extraction.')
+    return quote
+  })
+  return texts.map((text, i) => ({ id: uid('C'), text, selected: true, ...(quotes ? { sourceQuote: quotes[i] } : {}) }))
 }
 export function validateFinding(data, claim, evidence) {
   if (!data || data.claimId !== claim.id || !VERDICTS.includes(data.verdict)) throw new Error('Invalid AI response: claim ID or verdict does not match.')
@@ -84,6 +90,7 @@ export function reportMarkdown(project) {
   for (const c of project.claims) {
     const f = c.finding
     lines.push(`## ${mdText(c.id)} · ${mdText(c.text)}`, '', `AI suggestion: ${f ? label(f.verdict) : 'Not reviewed'}`, `Human decision: ${c.decision ? `${c.decision.kind} · ${label(c.decision.verdict)} · ${mdText(c.decision.note)}` : 'Pending'}`)
+    if (c.sourceQuote) lines.push(`Source excerpt: ${mdText(c.sourceQuote)}`)
     if (f) lines.push(`Actual inference source: ${f.inferenceSource || 'Unknown (SDK did not report)'}`, `Reason: ${mdText(f.reason)}`, `Evidence references: ${f.evidenceIds.map(mdText).join(', ') || 'None'}`, `Limitations: ${mdText(f.limitations)}`, `Missing evidence: ${mdText(f.missingEvidence)}`, `Suggested wording: ${mdText(f.suggestedWording)}`, `Next test: ${mdText(f.nextTest)}`)
     lines.push('')
   }

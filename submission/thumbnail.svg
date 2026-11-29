@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#f4f4ee"/><path d="M0 0h1200v12H0z" fill="#1d4936"/>
+<rect x="70" y="62" width="48" height="48" rx="13" fill="#1d4936"/><text x="84" y="98" fill="#f4f4ee" font-family="Georgia,serif" font-size="39" font-weight="bold">P</text>
+<text x="132" y="98" fill="#203c33" font-family="Arial,sans-serif" font-size="31" font-weight="bold">ProofPack<tspan fill="#bf5b3a">.</tspan></text>
+<text x="70" y="178" fill="#a75737" font-family="monospace" font-size="15" letter-spacing="3">BUILD WITH PROOF</text>
+<text x="65" y="270" fill="#203c33" font-family="Georgia,serif" font-size="76">Make every claim</text>
+<text x="65" y="356" fill="#bf5b3a" font-family="Georgia,serif" font-style="italic" font-size="76">earn its place.</text>
+<text x="72" y="414" fill="#5a705f" font-family="Arial,sans-serif" font-size="23">Review project promises against the evidence you can show.</text>
+<g font-family="Arial,sans-serif"><rect x="70" y="480" width="310" height="176" rx="18" fill="#fffefb" stroke="#d1ddca"/><rect x="445" y="480" width="310" height="176" rx="18" fill="#edf2e9" stroke="#cbd9c3"/><rect x="820" y="480" width="310" height="176" rx="18" fill="#fff5e8" stroke="#e9d6bb"/>
+<text x="94" y="516" fill="#7c8b78" font-size="12" letter-spacing="2">01 / CLAIM</text><text x="94" y="557" fill="#203c33" font-size="23" font-weight="bold">What you promise</text><text x="94" y="597" fill="#657962" font-size="17">Specific, checkable statements</text><text x="94" y="624" fill="#657962" font-size="17">from your project description</text>
+<text x="469" y="516" fill="#7c8b78" font-size="12" letter-spacing="2">02 / EVIDENCE</text><text x="469" y="557" fill="#203c33" font-size="23" font-weight="bold">What you can show</text><text x="469" y="597" fill="#657962" font-size="17">Logs, code, notes, screenshots</text><text x="469" y="624" fill="#657962" font-size="17">linked through stable IDs</text>
+<text x="844" y="516" fill="#a97949" font-size="12" letter-spacing="2">03 / HUMAN REVIEW</text><text x="844" y="557" fill="#203c33" font-size="23" font-weight="bold">What you stand behind</text><text x="844" y="597" fill="#76664f" font-size="17">AI suggestions, reviewer notes,</text><text x="844" y="624" fill="#76664f" font-size="17">and evidence-linked reports</text>
+<text x="401" y="581" fill="#9caa96" font-size="30">→</text><text x="776" y="581" fill="#9caa96" font-size="30">→</text>
+<path d="M70 704h1060" stroke="#d4ddce"/><text x="70" y="747" fill="#54705a" font-size="16">Firebase AI Logic · Hybrid inference</text><text x="900" y="747" fill="#7a8b74" font-size="15">#BuildHybridAI 2026</text></g></svg>

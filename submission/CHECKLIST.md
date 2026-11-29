@@ -6,9 +6,9 @@ Target completion: November 30, 2026, 8:00 PM IST. Official deadline: November 3
 
 | Item | URL / state |
 |---|---|
-| Public repository | https://github.com/devlopingandroid/proofpack — repository created; source upload pending |
-| Complete license URL | Pending source publication |
-| Hosted application | Pending Firebase Hosting deployment |
+| Public repository | https://github.com/devlopingandroid/proofpack — source published; final update pending |
+| Complete license URL | https://github.com/devlopingandroid/proofpack/blob/main/LICENSE |
+| Hosted application | https://proofpack-36639.web.app — deployed; browser extraction passed production App Check |
 | Public YouTube video | Pending actual recording/upload |
 | Devpost draft | https://devpost.com/submit-to/31808-buildhybridai-2026/manage/submissions/1324587/project-overview |
 | Firebase console | https://console.firebase.google.com/project/proofpack-36639/overview — project created on Spark |
@@ -19,10 +19,10 @@ Target completion: November 30, 2026, 8:00 PM IST. Official deadline: November 3
 - [x] Devpost story, technology explanation, Built with tags, testing instructions and demo script drafted.
 - [x] Complete Apache-2.0 license included locally (replaced earlier abridged text).
 - [x] Local implementation and deterministic tests.
-- [ ] Firebase AI Logic enabled; App Check configured and validated.
+- [x] Firebase AI Logic enabled; App Check provider configured; production browser extraction succeeded.
 - [ ] Actual cloud extraction and evidence review demonstrated.
 - [ ] Actual on-device inference tested, or precise hardware limitation recorded and disclosed.
-- [ ] Public repository contains all source, environment example, setup instructions and detectable complete license.
+- [x] Public repository contains source, environment example, setup instructions and complete license.
 - [ ] Hosted URL verified; judges can use it without billing/account setup.
 - [ ] Thumbnail and useful actual UI screenshots captured.
 - [ ] Actual English demo recorded, under 3 minutes, public on YouTube.

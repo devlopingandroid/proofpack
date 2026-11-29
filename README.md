@@ -2,9 +2,24 @@
 
 **Make every claim earn its place.**
 
-ProofPack helps hackathon teams and developers compare promises in their README, project description, and release notes with supplied evidence. It proposes narrower wording and useful next tests, while preserving a human review trail.
+ProofPack helps developers review imported source code and compare project claims with supplied evidence. Codebase review shows a transparent repository checklist and AI suggestions grounded in exact file/line excerpts. Claim review proposes narrower wording and useful next tests, preserving a human review trail.
 
-## Workflow
+**Live application:** https://proofpack-36639.web.app · **Code:** https://github.com/devlopingandroid/proofpack
+
+## Codebase review
+
+1. Choose a project folder or multiple source files, or click **Try code demo** for intentionally flawed fictional code. ZIP/GitHub URL import is not implemented.
+2. Import runs locally. Dependency/build directories, environment/credential files and detected credential-like content are excluded. Detection is heuristic; inspect the file inventory before cloud-enabled review. No source is automatically sent to AI.
+3. Inspect the **Repository checklist** across documentation, testing, maintainability, risk patterns and delivery. Score = passed / assessed checks × 100, rounded. Ten explicit heuristic checks are documented in the interface; unknown checks are excluded and their count shown. This is not a validated overall quality/readiness rating. Runtime correctness, coverage, performance and dependency vulnerabilities are not measured.
+4. In **AI review**, select source files and choose a processing mode. Cloud-capable modes need explicit consent. Imported files stay in IndexedDB; only selected chunks and paths are sent to the chosen AI path. The model receives untrusted data instructions and a structured output schema.
+5. Review suggestions with exact matching file/line excerpts, category, severity, reason, fix and proposed next test. App validation rejects wrong chunk IDs, invented excerpts, out-of-range lines and invalid classifications. Actual inference source is read from the SDK.
+6. Mark suggestions actionable/dismissed with reviewer notes. Re-import clears old results; re-review replaces findings and decisions on those chunks. Export a Markdown report or JSON backup (includes imported source). Report preview is available in the app.
+
+Limits: 160 imported files, 2 MB total readable source, 120 KB per file; 5,200-character line-aware AI chunks, maximum 12 chunks per batch. Generated output and recognized lockfile contents are not read. Long/minified lines over 3,000 characters are excluded from AI chunking, not truncated. Import inventory and actual AI chunk/file coverage are visible. Missing evidence in partial imports is marked unknown where applicable. Checks focus on common JS/TS repository conventions; JS-only checks are unassessed for other languages.
+
+The app does not execute imported code, install dependencies, run tests, detect AI authorship or certify software. A zero-issue response is not proof of safety.
+
+## Claim & evidence workflow
 
 1. Create/open a locally saved project review. Start empty or load the explicitly fictional sample.
 2. Paste source text or import a `.md` / `.txt` file.
@@ -15,7 +30,7 @@ ProofPack helps hackathon teams and developers compare promises in their README,
 7. Accept or override suggestions with a reviewer note. Editing a claim or its linked evidence invalidates affected findings and decisions.
 8. Export Markdown or JSON reports. JSON includes compressed screenshots.
 
-The app reviews supplied artifacts. It **does not execute tests, inspect a full repository, authenticate screenshots, or certify software quality**. The summary counts reviewed items; it is not a validated readiness score.
+Claim review analyzes supplied artifacts; codebase review analyzes explicitly imported files/chunks. Neither automatically inspects a remote repository, executes tests, authenticates screenshots or certifies software quality.
 
 ## Quick start
 
@@ -84,7 +99,7 @@ Firebase `Schema` response schemas constrain extraction and review outputs in bo
 - English text; 6,000 source characters; up to 12 claims; 350 characters per claim.
 - Up to 24 evidence items; 1,800 characters each; each review payload is capped at 10,500 serialized text characters.
 - Screenshots: JPG/PNG up to 2 MB input; decode required, resized to a maximum 768 px edge and encoded as JPEG; up to two images per claim. Resizing may lose small text.
-- A review request contains one claim and its linked evidence. Selected claim requests may run concurrently. Unlinked evidence and the original README are not included in claim-review payloads.
+- A review request contains one claim and its linked evidence. Model variants initialize during the initiating user click; selected claims then run sequentially to avoid concurrent local-model prompts. Findings are saved as they complete. Unlinked evidence and the original README are not included in claim-review payloads.
 - Character/image bounds are conservative product limits, not a guarantee that every local context fits. A context rejection produces an error and requires shortening inputs.
 - Requests time out after 90 seconds; device initialization after 120 seconds. A timed-out SDK operation may continue internally, but late output is not applied. Retry is user initiated.
 - Local browser storage is not a shared database or encrypted vault. Clearing site data/private browsing can lose work. JSON export is an external copy; importing JSON backups is not in this MVP.
