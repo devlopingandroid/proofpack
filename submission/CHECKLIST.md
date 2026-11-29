@@ -6,7 +6,7 @@ Target completion: November 30, 2026, 8:00 PM IST. Official deadline: November 3
 
 | Item | URL / state |
 |---|---|
-| Public repository | https://github.com/devlopingandroid/proofpack — source published; final update pending |
+| Public repository | https://github.com/devlopingandroid/proofpack — codebase extension and UI pushed at c96585f; verification notes updated afterward |
 | Complete license URL | https://github.com/devlopingandroid/proofpack/blob/main/LICENSE |
 | Hosted application | https://proofpack-36639.web.app — deployed; browser extraction passed production App Check |
 | Public YouTube video | Pending actual recording/upload |
@@ -20,13 +20,13 @@ Target completion: November 30, 2026, 8:00 PM IST. Official deadline: November 3
 - [x] Complete Apache-2.0 license included locally (replaced earlier abridged text).
 - [x] Local implementation and deterministic tests.
 - [x] Firebase AI Logic enabled; App Check provider configured; production browser extraction succeeded.
-- [ ] Actual cloud extraction and evidence review demonstrated.
-- [ ] Actual on-device inference tested, or precise hardware limitation recorded and disclosed.
+- [x] Actual cloud extraction and evidence review demonstrated; new source-review path also passed production browser attestation.
+- [x] Actual on-device claim extraction and evidence review demonstrated. New code-review device path remains unverified; see VERIFICATION.md.
 - [x] Public repository contains source, environment example, setup instructions and complete license.
 - [ ] Hosted URL verified; judges can use it without billing/account setup.
 - [ ] Thumbnail and useful actual UI screenshots captured.
 - [ ] Actual English demo recorded, under 3 minutes, public on YouTube.
-- [ ] Participant confirms team/individual, country, organization, start date, new/existing status and eligibility.
+- [x] Participant confirmed Individual, India, Vips-TC, November 20 start and stated eligibility. Final personal attestations remain for participant review on Devpost.
 - [ ] Devpost fields and all links verified; participant accepts rules/terms and submits.
 - [ ] Keep working demo freely accessible until judging ends December 16, 2026.
 

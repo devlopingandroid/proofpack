@@ -1,9 +1,23 @@
 # Judges' testing instructions
 
-No application account is required. A final deployed URL is pending; see CHECKLIST.md.
+Open https://proofpack-36639.web.app in Chrome Desktop. No application account is required. This is hosted on Firebase Hosting with production App Check.
+
+## Codebase review (default)
+
+1. Click **Try code demo**. It contains intentionally flawed fictional source and no pre-generated AI findings. Alternatively choose a project folder or individual supported files. ZIP and GitHub URL import are not implemented. Review skipped files and import limits before proceeding.
+2. The demo checklist is calculated locally: 3 of 10 checks pass, so it shows 30/100. Open parameter gaps and inspect their explanations and file/line references. This is an explicit heuristic checklist; test execution, runtime correctness and performance are not assessed.
+3. Select **AI review**. Inspect the imported files and source viewer. Only checked source chunks are eligible to be sent to AI. There is a maximum of 12 chunks per batch, and actual reviewed chunk/file coverage is shown.
+4. For a reproducible service test choose **Cloud only** and consent to cloud processing. Choose **Device only** for compatible local hardware, or **Device preferred** plus consent for hybrid fallback. First local-model setup may require internet and several minutes.
+5. Click **Review selected source**. On the fictional sample, inspect suggestions concerning raw HTML rendering or JSON parsing; exact wording/issue count may vary. Each accepted response must match the selected chunk ID and actual line excerpt. Check the actual inference source.
+6. Add a reviewer note and mark a suggestion actionable or dismissed. Refresh; open AI review or Report to confirm results and notes survive. Report preview includes the score formula, scope, AI citations, source labels, decisions and skipped files.
+7. Re-importing replaces source and clears all old results. Re-reviewing a chunk replaces that chunk's suggestions and decisions. JSON export includes imported source; keep it appropriately private.
+
+See VERIFICATION.md for actual browser/cloud successes and the new code-review device/import/mobile verification limits.
+
+## Claim & evidence review
 
 1. Open the app in recent Chrome Desktop. For on-device inference, Firebase documents Chrome 139+ plus compatible hardware/storage and Prompt API support. Enable the documented multimodal Prompt API flag where required and restart Chrome. A first model download requires internet and can take several minutes.
-2. Click **Load sample project**. It is explicitly fictional data, not real executed test results.
+2. Switch to **Claim & evidence review**, then click **Open demo sample**. It is explicitly fictional data, not real executed test results.
 3. Read Processing Control. Choose **Cloud only** and check session consent to test the cloud path. For the hybrid path choose **Device preferred** and consent. For local-only testing choose **Device only**, which cannot cloud-fallback.
 4. Review the source text. Optionally create a new review and paste the sample README from `samples/README-sample.md` or import it using the .md/.txt picker. Click **Extract claims with AI**, edit the proposed atomic claims, and add them.
 5. Open each claim. Inspect/edit supplied evidence. Add a note, log, code excerpt, or JPG/PNG screenshot; title it and choose linked claims. Screenshot bytes are resized for the review and stored locally.
