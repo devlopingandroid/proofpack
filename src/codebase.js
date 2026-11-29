@@ -1,5 +1,5 @@
 // All import and checklist work stays local. Imported code is never executed.
-export const CODE_LIMITS = { files: 160, bytes: 2 * 1024 * 1024, fileBytes: 120 * 1024, chunkChars: 5200, batch: 12 }
+export const CODE_LIMITS = { files: 2000, bytes: 25 * 1024 * 1024, fileBytes: 1024 * 1024, chunkChars: 5200, batch: 12 }
 const supported = /\.(?:[cm]?js|jsx|tsx?|py|java|go|rs|[ch](?:pp)?|cs|php|rb|swift|kt|html|css|scss|json|md|txt|toml|ya?ml)$/i
 const sourcePattern = /\.(?:[cm]?js|jsx|tsx?|py|java|go|rs|[ch](?:pp)?|cs|php|rb|swift|kt)$/i
 const jsPattern = /\.(?:[cm]?js|jsx|tsx?)$/i
@@ -10,7 +10,7 @@ const suspectedSecret = /-----BEGIN [\w ]*PRIVATE KEY-----|\b(?:ghp_[A-Za-z0-9]{
 export const isCodeFile = file => sourcePattern.test(file.path)
 export const codeLines = text => text.replace(/\r\n?/g, '\n').split('\n')
 
-export async function importCodebase(input) {
+export async function importCodebase(input, onProgress) {
   const entries = Array.from(input)
   if (!entries.length) throw new Error('Choose a project folder or source files.')
   if (entries.length > 100000) throw new Error('Too many directory entries. Choose the source folder and exclude dependencies/build output.')
@@ -19,6 +19,11 @@ export async function importCodebase(input) {
   const files = [], skipped = [], seen = new Set()
   let bytes = 0
   for (const [i, entry] of entries.entries()) {
+    if (i % 100 === 0) {
+      onProgress?.({ processed:i,total:entries.length,imported:files.length,bytes })
+      // Give the browser time to paint progress even when most entries are skipped.
+      await new Promise(resolve => setTimeout(resolve,0))
+    }
     const path = root ? paths[i].slice(root.length + 1) : paths[i]
     const skip = reason => skipped.push({ path, reason })
     if (!path || path.startsWith('/') || path.split('/').some(p => p === '..' || p === '.')) { skip('Invalid path'); continue }
@@ -39,6 +44,7 @@ export async function importCodebase(input) {
     bytes += actualBytes
     files.push({ path, text: codeLines(text).join('\n'), metadataOnly, bytes: actualBytes })
   }
+  onProgress?.({ processed:entries.length,total:entries.length,imported:files.length,bytes })
   if (!files.length) throw new Error('No readable supported files remained. Choose source files without credentials or generated output.')
   files.sort((a,b) => a.path.localeCompare(b.path))
   const partial = skipped.some(s => /limit|Unable|Invalid|Duplicate|encoding|credential detected/.test(s.reason))
@@ -100,6 +106,11 @@ export function codeChunks(file) {
   }
   if (rows.length) flush(start,lines.length,rows)
   return chunks
+}
+
+export function nextCodeBatch(chunks, results = {}) {
+  const pending = chunks.filter(chunk => !results[chunk.id])
+  return { chunks:(pending.length ? pending : chunks).slice(0,CODE_LIMITS.batch), pending:pending.length, repeating:chunks.length>0 && !pending.length }
 }
 export function validateCodeFinding(data, chunk, file) {
   if (data?.chunkId !== chunk.id || !Array.isArray(data.findings) || data.findings.length > 5) throw new Error('Invalid AI code review: chunk ID or findings array.')

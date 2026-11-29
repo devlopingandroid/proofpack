@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import 'fake-indexeddb/auto'
 import { loadWorkspace, saveWorkspace } from '../src/storage.js'
-import { CODE_LIMITS, codebaseReport, codeChunks, demoCodebase, importCodebase, repositoryChecklist, validateCodeFinding } from '../src/codebase.js'
+import { CODE_LIMITS, codebaseReport, codeChunks, demoCodebase, importCodebase, nextCodeBatch, repositoryChecklist, validateCodeFinding } from '../src/codebase.js'
 
 const file = (path,text,extra={}) => ({name:path.split('/').at(-1),webkitRelativePath:path,size:new TextEncoder().encode(text).length,text:async()=>text,...extra})
 test('folder import filters generated and environment files before reading; source IDs remain stable within an import', async()=>{
@@ -80,4 +80,43 @@ test('imported code, real-result shape and reviewer decisions survive an Indexed
   const workspace={version:1,activeId:'test-code',projects:[{id:'test-code',codebase:data}]}
   await saveWorkspace(workspace)
   assert.deepEqual(await loadWorkspace(),workspace)
+})
+test('larger import accepts 2000 source files, reports progress, and explicitly excludes overflow',async()=>{
+  const entries=Array.from({length:2001},(_,i)=>file(`large/src/file-${i}.js`,'export const value = 1;'))
+  const progress=[]
+  const imported=await importCodebase(entries,p=>progress.push(p))
+  assert.equal(imported.files.length,2000)
+  assert.equal(imported.skipped.length,1)
+  assert.equal(imported.skipped[0].reason,'File count limit')
+  assert.equal(imported.partial,true)
+  assert.equal(new Set(imported.files.map(f=>f.id)).size,2000)
+  assert.ok(progress.length>2)
+  assert.equal(progress.at(-1).processed,2001)
+  assert.equal(progress.at(-1).imported,2000)
+})
+test('1 MB files fill the 25 MB aggregate bound; the next file is excluded without truncating source',async()=>{
+  const text=('x'.repeat(1023)+'\n').repeat(1024)
+  const entries=Array.from({length:26},(_,i)=>file(`large/source-${i}.js`,text))
+  const imported=await importCodebase(entries)
+  assert.equal(imported.bytes,25*1024*1024)
+  assert.equal(imported.files.length,25)
+  assert.equal(imported.files[0].text,text)
+  assert.equal(imported.skipped[0].reason,'Size limit')
+  const wrongSize=await importCodebase([file('repo/a.js','ok'),file('repo/b.js',text+'x',{size:1})])
+  assert.equal(wrongSize.files.length,1)
+  assert.equal(wrongSize.skipped[0].reason,'Size limit')
+})
+test('resumable batches skip completed chunks after serialization and leave failed chunks pending',()=>{
+  const chunks=Array.from({length:27},(_,i)=>({id:`F-001:P${i+1}`}))
+  const first=nextCodeBatch(chunks)
+  assert.equal(first.chunks.length,12);assert.equal(first.pending,27);assert.equal(first.repeating,false)
+  const results=JSON.parse(JSON.stringify(Object.fromEntries(first.chunks.map(c=>[c.id,{chunkId:c.id}]))))
+  const second=nextCodeBatch(chunks,results)
+  assert.equal(second.chunks[0].id,'F-001:P13');assert.equal(second.chunks.length,12);assert.equal(second.pending,15)
+  delete results['F-001:P2']
+  assert.equal(nextCodeBatch(chunks,results).chunks[0].id,'F-001:P2')
+  const done=Object.fromEntries(chunks.map(c=>[c.id,{}]))
+  const rerun=nextCodeBatch(chunks,done)
+  assert.equal(rerun.repeating,true);assert.equal(rerun.chunks.length,12);assert.equal(rerun.pending,0)
+  assert.deepEqual(nextCodeBatch([],done).chunks,[])
 })

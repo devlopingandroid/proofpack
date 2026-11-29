@@ -2,6 +2,13 @@
 
 Recorded November 29, 2026 (IST). This file distinguishes deterministic tests, service smoke checks, and browser checks.
 
+## Expanded import limits and resumable source batches
+
+- Increased local code import from 160 files / 2 MB total / 120 KB per file to 2,000 files / 25 MB total / 1 MB per file. Dependency/credential exclusions and explicit skipped-file reporting remain.
+- Import yields periodically and reports progress. Source chunk indexing and the checklist are memoized. File paths can be filtered; file lists, source lines and AI findings are paginated. A long skipped inventory displays its first 100 entries with an explicit notice; exports retain the full inventory.
+- Source AI review now processes the next 12 pending chunks per explicit click rather than rejecting selections larger than 12 chunks. Persisted results determine the queue, so completed chunks are skipped after refresh; failed chunks remain pending. An explicitly labelled re-review is available once selected chunks are complete. Model prompt size and inference APIs are unchanged.
+- `npm test`: 34 passed, including actual 2,000-file import fixtures, exact 25 MB aggregate / 1 MB individual boundaries, overflow reporting, progress callbacks and resumable batch ordering after serialized results. Lint clean; production build and diff checks passed. These are deterministic checks, not a large-import browser performance benchmark; earlier browser verification limits still apply.
+
 ## Codebase review extension
 
 - Added local folder/multiple-source import, explicit exclusions and limits, ten-rule checklist with visible formula and parameter gaps, bounded source chunks, exact file/line citation validation, human issue decisions, actual AI coverage, report preview and exports. Imported code is never executed.
