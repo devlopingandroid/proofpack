@@ -9,7 +9,7 @@ Target completion: November 30, 2026, 8:00 PM IST. Official deadline: November 3
 | Public repository | https://github.com/devlopingandroid/proofpack — codebase extension and UI pushed at c96585f; verification notes updated afterward |
 | Complete license URL | https://github.com/devlopingandroid/proofpack/blob/main/LICENSE |
 | Hosted application | https://proofpack-36639.web.app — deployed; browser extraction passed production App Check |
-| Public YouTube video | Pending actual recording/upload |
+| Public YouTube video | Local English walkthrough generated (2:53.67 / rounded 2:54); public upload pending |
 | Devpost draft | https://devpost.com/submit-to/31808-buildhybridai-2026/manage/submissions/1324587/project-overview |
 | Firebase console | https://console.firebase.google.com/project/proofpack-36639/overview — project created on Spark |
 
@@ -25,7 +25,8 @@ Target completion: November 30, 2026, 8:00 PM IST. Official deadline: November 3
 - [x] Public repository contains source, environment example, setup instructions and complete license.
 - [ ] Hosted URL verified; judges can use it without billing/account setup.
 - [ ] Thumbnail and useful actual UI screenshots captured.
-- [ ] Actual English demo recorded, under 3 minutes, public on YouTube.
+- [x] Local English walkthrough generated under 3 minutes, with captions and disclosed synthetic narration. Uses edited actual app screenshots; not continuous screen recording.
+- [ ] Participant reviews the video against the official demonstration expectations and uploads it publicly to YouTube; verify the actual public URL.
 - [x] Participant confirmed Individual, India, Vips-TC, November 20 start and stated eligibility. Final personal attestations remain for participant review on Devpost.
 - [ ] Devpost fields and all links verified; participant accepts rules/terms and submits.
 - [ ] Keep working demo freely accessible until judging ends December 16, 2026.

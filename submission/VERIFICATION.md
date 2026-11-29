@@ -2,6 +2,14 @@
 
 Recorded November 29, 2026 (IST). This file distinguishes deterministic tests, service smoke checks, and browser checks.
 
+## Generated video walkthrough
+
+- Delivered `outputs/proofpack-demo.mp4` outside this source repository, with separate SRT captions, transcript, poster, YouTube description and a media-verification JSON.
+- Media inspected: duration 173.667 seconds, 1920 × 1080, 24 fps, H.264/yuv420p video, AAC English synthetic narration, 22 caption cues, fast-start metadata. Video decoding, sampled rendered frames and non-silent normalized audio were checked. File size approximately 6.25 MB.
+- Visuals are an edited sequence of actual deployed-app screenshots captured during this session, cropped to remove browser tabs/account UI; they are not generated mockups or continuous screen recording. Synthetic narration and edited captures are disclosed throughout.
+- Fresh recording-session cloud review succeeded on the fictional demo with production App Check. Its cited finding, SDK cloud source, saved actionable decision and report preview were captured. No test execution or successful on-device code-review result is claimed in the video.
+- Native screen recorder's region-selection overlay was not exposed by the automation tool, so a continuous screen recording was not produced. Public YouTube upload and participant review of the edited format against contest demonstration expectations remain pending. No public video URL is invented.
+
 ## Expanded import limits and resumable source batches
 
 - Increased local code import from 160 files / 2 MB total / 120 KB per file to 2,000 files / 25 MB total / 1 MB per file. Dependency/credential exclusions and explicit skipped-file reporting remain.
